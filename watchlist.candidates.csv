@@ -1,0 +1,23 @@
+ticker,market,horizon,fund_1_10,tech_1_10,cat_1_10,bull_pct,base_pct,bear_pct,p_bull,p_base,p_bear,catalyst
+SHOP.TO,TSX,3-12m,8,7,7,32,12,-15,0.25,0.50,0.25,Merchant GMV & AI tooling update
+IREN,US,2-8w,7,8,8,40,14,-22,0.30,0.45,0.25,AI data center capacity milestone
+ENB.TO,TSX,3-12m,7,6,6,14,7,-9,0.20,0.60,0.20,Rate path & regulated cash flow
+MU,US,2-8w,7,7,7,28,11,-16,0.25,0.50,0.25,Memory cycle & HBM demand
+AMD,US,3-12m,7,7,7,30,12,-16,0.25,0.50,0.25,Data center GPU ramp
+BE,US,2-8w,6,7,7,35,12,-22,0.25,0.45,0.30,Fuel cell & power orders
+BORR,US,2-8w,6,6,6,30,10,-24,0.25,0.45,0.30,Jack-up rig dayrates
+GLXY,US,2-8w,6,7,7,42,14,-28,0.25,0.45,0.30,AI compute & digital assets
+RGTI,US,2-8w,5,7,7,48,12,-35,0.25,0.40,0.35,Quantum hardware milestones
+ANT,US,3-12m,7,7,7,35,14,-20,0.25,0.50,0.25,Frontier AI model & enterprise adoption
+TSLA,US,3-12m,7,7,7,34,12,-22,0.25,0.45,0.30, autonomy & energy storage updates
+SPCX,US,3-12m,7,7,7,30,12,-18,0.25,0.50,0.25,Launch cadence & Starlink expansion
+TSM,US,3-12m,8,8,7,26,12,-14,0.25,0.55,0.20,Leading-edge foundry utilization
+AVGO,US,3-12m,8,7,7,25,11,-14,0.25,0.55,0.20,Custom AI ASIC & software renewals
+VST,US,3-12m,7,7,7,28,12,-18,0.25,0.50,0.25,Merchant power & baseload demand
+CHKP,US,3-12m,7,6,6,18,9,-12,0.20,0.60,0.20,Cybersecurity refresh cycle
+GEV,US,3-12m,8,8,7,28,12,-15,0.25,0.55,0.20,Grid equipment & turbine backlog
+ETN,US,3-12m,7,7,6,22,10,-13,0.20,0.60,0.20,Electrical distribution capex
+ARM,US,3-12m,7,7,7,30,12,-20,0.25,0.50,0.25,Royalty mix & server share
+GNRC,US,2-8w,6,6,6,24,10,-16,0.25,0.50,0.25,Backup generation demand
+DECK,US,2-8w,7,7,6,24,10,-15,0.25,0.55,0.20,Brand momentum & margin hold
+ISRG,US,3-12m,8,7,6,22,10,-13,0.20,0.60,0.20,Procedure volume & system installs
