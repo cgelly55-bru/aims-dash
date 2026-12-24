@@ -187,14 +187,14 @@ with tab_research:
                     mkt = str(row["market"]).upper()
 
                 default_px = 0.0
-                    live_px = fetch_finnhub_quote(pick) if mkt == "US" else None
-                    if live_px is not None:
-                        default_px = live_px
-                        st.caption(f"Auto-loaded from Finnhub (cached 15m): ${live_px:.2f} USD")
-                    elif "last_price" in ranked.columns:
-                        parsed_px = pd.to_numeric(row["last_price"], errors="coerce")
-                        if pd.notna(parsed_px):
-                            default_px = float(parsed_px)
+                live_px = fetch_finnhub_quote(pick) if mkt == "US" else None
+                if live_px is not None:
+                    default_px = live_px
+                    st.caption(f"Auto-loaded from Finnhub (cached 15m): ${live_px:.2f} USD")
+                elif "last_price" in ranked.columns:
+                    parsed_px = pd.to_numeric(row["last_price"], errors="coerce")
+                    if pd.notna(parsed_px):
+                        default_px = float(parsed_px)
                     px_label = "Price (USD)" if mkt == "US" else "Price (CAD)"
                     last_px = st.number_input(
                         px_label,
