@@ -8,7 +8,7 @@ st.set_page_config(
     layout="wide",
 )
 
-CSV_PATH = Path("data/watchlist.candidates.csv")
+CSV_PATH = Path("watchlist.candidates.csv")
 
 PORTFOLIO_CAD = 150_000.0
 DEFENSIVE_DD_PCT = 20.0
