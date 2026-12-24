@@ -163,11 +163,31 @@ with tab_research:
                 ).round(2)
 
                 ranked = df.sort_values(["score_100", "ev_pct"], ascending=False)
+
+                def get_row_price_usd(r):
+                    mkt_row = str(r.get("market", "")).upper()
+                    if mkt_row == "US":
+                        live = fetch_finnhub_quote(r["ticker"])
+                        if live is not None:
+                            return live
+                    val = pd.to_numeric(r.get("last_price"), errors="coerce")
+                    return float(val) if pd.notna(val) else None
+
+                ranked["price_usd"] = ranked.apply(get_row_price_usd, axis=1)
+                ranked["price_cad"] = ranked.apply(
+                    lambda r: round(r["price_usd"] * fx_rate, 2)
+                    if pd.notna(r["price_usd"]) and str(r["market"]).upper() == "US"
+                    else r["price_usd"],
+                    axis=1,
+                )
+
                 st.dataframe(
                     ranked[
                         [
                             "ticker",
                             "market",
+                            "price_usd",
+                            "price_cad",
                             "horizon",
                             "score_100",
                             "ev_pct",
