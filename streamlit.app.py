@@ -1,7 +1,6 @@
 from pathlib import Path
 import pandas as pd
 import streamlit as st
-import yfinance as yf
 
 st.set_page_config(
     page_title="AIMS Trading v0.2",
@@ -17,29 +16,11 @@ MAX_DD_PCT = 25.0
 MAX_POSITION_CAD = 12_000.0
 RISK_MIN_CAD = 750.0
 RISK_MAX_CAD = 1_125.0
-
-
-@st.cache_data(ttl=900)
-def get_usd_cad():
-    try:
-        fx = yf.Ticker("USDCAD=X").history(period="5d")["Close"].dropna()
-        return float(fx.iloc[-1]) if not fx.empty else 1.40
-    except Exception:
-        return 1.40
-
-
-@st.cache_data(ttl=300)
-def get_last_price(symbol):
-    try:
-        hist = yf.Ticker(symbol).history(period="5d")["Close"].dropna()
-        return round(float(hist.iloc[-1]), 2) if not hist.empty else None
-    except Exception:
-        return None
-
+DEFAULT_USD_CAD = 1.40
 
 st.title("AIMS — Investment Research & Risk Console (v0.2)")
 st.caption(
-    "Live FX & price lookup via yfinance (cached) — not automated execution. "
+    "Manual / CSV-backed FX & price mode (yfinance removed) — not automated execution. "
     "CAD RRSP baseline: $150,000 | Defensive DD: 20% | Max DD: 25%."
 )
 
@@ -93,8 +74,14 @@ with tab_research:
     st.divider()
     st.subheader("CSV Watchlist Screener (Ranked)")
 
-    fx_rate = get_usd_cad()
-    st.caption(f"Live USD/CAD FX (cached 15m): {fx_rate:.4f}")
+    fx_rate = st.number_input(
+        "USD/CAD FX Rate (manual override)",
+        min_value=0.5000,
+        max_value=2.5000,
+        value=DEFAULT_USD_CAD,
+        step=0.0050,
+        format="%.4f",
+    )
 
     uploaded = st.file_uploader(
         "Upload a new watchlist CSV from Files/Safari (optional — overrides repo CSV for this session)",
@@ -174,13 +161,29 @@ with tab_research:
                     hide_index=True,
                 )
 
-                st.markdown("**Quick Live Price Lookup (CAD-converted if US)**")
+                st.markdown("**Manual / CSV Price Check (CAD-converted if US)**")
                 tickers = ranked["ticker"].dropna().astype(str).tolist()
                 if tickers:
-                    pick = st.selectbox("Check live price for:", tickers)
-                    last_px = get_last_price(pick)
-                    if last_px is not None:
-                        mkt = str(ranked.loc[ranked["ticker"] == pick, "market"].iloc[0]).upper()
+                    pick = st.selectbox("Select ticker for price check:", tickers)
+                    row = ranked.loc[ranked["ticker"] == pick].iloc[0]
+                    mkt = str(row["market"]).upper()
+
+                    default_px = 0.0
+                    if "last_price" in ranked.columns:
+                        parsed_px = pd.to_numeric(row["last_price"], errors="coerce")
+                        if pd.notna(parsed_px):
+                            default_px = float(parsed_px)
+
+                    px_label = "Price (USD)" if mkt == "US" else "Price (CAD)"
+                    last_px = st.number_input(
+                        px_label,
+                        min_value=0.0,
+                        value=default_px,
+                        step=0.50,
+                        key=f"px_{pick}",
+                    )
+
+                    if last_px > 0:
                         if mkt == "US":
                             st.metric(
                                 f"{pick} (USD → CAD)",
@@ -190,7 +193,7 @@ with tab_research:
                         else:
                             st.metric(f"{pick} (TSX)", f"${last_px:.2f} CAD")
                     else:
-                        st.caption(f"No live quote returned for {pick} right now.")
+                        st.caption(f"Enter a price for {pick} or add a `last_price` column to your CSV.")
 
 with tab_journal:
     st.subheader("Position Sizing Calculator")
