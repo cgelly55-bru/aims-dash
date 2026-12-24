@@ -21,3 +21,26 @@ ARM,US,3-12m,7,7,7,30,12,-20,0.25,0.50,0.25,Royalty mix & server share
 GNRC,US,2-8w,6,6,6,24,10,-16,0.25,0.50,0.25,Backup generation demand
 DECK,US,2-8w,7,7,6,24,10,-15,0.25,0.55,0.20,Brand momentum & margin hold
 ISRG,US,3-12m,8,7,6,22,10,-13,0.20,0.60,0.20,Procedure volume & system installs
+PLTR,US,3-12 months,8,7,8,28,12,-18,0.25,0.50,0.25,AIP commercial & sovereign AI demand
+WULF,US,2-8 weeks,6,7,7,35,12,-22,0.25,0.45,0.30,HPC/AI hosting ramp from BTC mining
+ASTS,US,3-12 months,5,6,8,55,15,-30,0.25,0.40,0.35,Direct-to-cell satellite rollout
+ALAB,US,3-12 months,8,7,8,34,14,-20,0.30,0.45,0.25,AI data center optical & retimer demand
+ANET,US,3-12 months,9,7,8,24,11,-14,0.30,0.50,0.20,Hyperscale AI Ethernet switching
+APLD,US,2-8 weeks,6,7,7,38,12,-25,0.25,0.45,0.30,AI data center capacity leases
+CBRS,US,2-8 weeks,6,6,7,35,10,-25,0.25,0.45,0.30,Wafer-scale AI compute adoption
+CRWV,US,2-8 weeks,7,7,8,36,12,-22,0.25,0.45,0.30,AI GPU cloud capacity expansion
+CRM,US,3-12 months,8,6,7,20,10,-12,0.25,0.55,0.20,Agentforce enterprise AI monetization
+DTST,US,2-8 weeks,5,6,6,30,10,-20,0.20,0.50,0.30,Cloud & cybersecurity services growth
+RDW,US,2-8 weeks,6,7,7,35,12,-22,0.25,0.45,0.30,Defense & space infrastructure contracts
+MARA,US,2-8 weeks,5,6,6,40,10,-28,0.25,0.40,0.35,BTC price & AI/energy pivot
+SKHY,US,3-12 months,9,7,8,38,15,-20,0.30,0.45,0.25,HBM AI memory leader; post-IPO rebound
+WDC,US,2-8 weeks,7,6,7,26,11,-16,0.25,0.50,0.25,Enterprise storage & AI data cycle
+ANT,US,3-12 months,8,7,8,32,14,-18,0.30,0.45,0.25,Frontier model & enterprise AI adoption
+COHR,US,3-12 months,7,7,8,28,12,-16,0.25,0.50,0.25,Optical transceivers for AI clusters
+PATH,US,2-8 weeks,6,5,6,22,8,-16,0.20,0.50,0.30,Enterprise automation & AI agents
+SNOW,US,3-12 months,7,6,7,24,10,-15,0.25,0.50,0.25,Data cloud & AI workload consumption
+SNDK,US,2-8 weeks,8,7,8,36,14,-20,0.30,0.45,0.25,NAND flash & AI storage recovery
+KLAC,US,3-12 months,9,7,8,22,10,-14,0.30,0.50,0.20,Semiconductor process control demand
+IONQ,US,3-12 months,5,6,8,50,15,-30,0.25,0.40,0.35,Quantum computing contracts & scaling
+CCO,TSX,3-12 months,8,7,8,26,12,-15,0.30,0.50,0.20,Nuclear fuel cycle & utility contracting
+GLW,US,3-12 months,8,6,7,24,11,-14,0.25,0.55,0.20,Copper-to-fiber AI buildout demand
